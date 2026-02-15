@@ -1,5 +1,6 @@
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import { deleteFileBlob, getFileBlob, saveFileBlob } from '@/lib/adminFilesStore';
+import { useAuth } from '@/contexts/AuthContext';
 
 /** Copy a blob from one store scope to another (e.g. admin scope → global). */
 const copyBlobToGlobal = async (fromScope: string, fileId: string): Promise<boolean> => {
@@ -8,9 +9,16 @@ const copyBlobToGlobal = async (fromScope: string, fileId: string): Promise<bool
   await saveFileBlob('global', fileId, blob);
   return true;
 };
-import { useAuth } from '@/contexts/AuthContext';
 
-export type FileKind = 'PDF' | 'Word' | 'Excel' | 'Text' | 'Other';
+export type FileKind =
+  | 'PDF'
+  | 'Word'
+  | 'Excel'
+  | 'Text'
+  | 'Image'
+  | 'Video'
+  | 'DICOM'
+  | 'Other';
 export type FileStatus = 'uploaded' | 'anonymized';
 
 export interface AdminFile {
@@ -63,10 +71,29 @@ function getActivityStorageKey(scope: string): string {
 
 const getFileKind = (mimeType: string, name: string): FileKind => {
   const lower = name.toLowerCase();
+
+  // Documents
   if (mimeType.includes('pdf') || lower.endsWith('.pdf')) return 'PDF';
   if (mimeType.includes('word') || lower.endsWith('.doc') || lower.endsWith('.docx')) return 'Word';
-  if (mimeType.includes('sheet') || mimeType.includes('excel') || lower.endsWith('.xls') || lower.endsWith('.xlsx')) return 'Excel';
+  if (
+    mimeType.includes('sheet') ||
+    mimeType.includes('excel') ||
+    lower.endsWith('.xls') ||
+    lower.endsWith('.xlsx')
+  ) {
+    return 'Excel';
+  }
   if (mimeType.startsWith('text/') || lower.endsWith('.txt') || lower.endsWith('.csv')) return 'Text';
+
+  // Medical images (e.g. radiology)
+  if (mimeType.startsWith('image/') || /\.(jpg|jpeg|png|tif|tiff)$/.test(lower)) return 'Image';
+
+  // Medical videos (e.g. MRI cine loops)
+  if (mimeType.startsWith('video/') || /\.(mp4|avi|mov|mkv)$/.test(lower)) return 'Video';
+
+  // DICOM (single-file MRI / CT / other modalities)
+  if (mimeType.includes('dicom') || lower.endsWith('.dcm')) return 'DICOM';
+
   return 'Other';
 };
 

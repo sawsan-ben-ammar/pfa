@@ -1,22 +1,25 @@
 import { useState, useCallback } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { 
-  Upload, 
-  FileText, 
-  FileSpreadsheet, 
+import {
+  Upload,
+  FileText,
+  FileSpreadsheet,
   File,
+  Image as ImageIcon,
+  Video as VideoIcon,
   X,
   CheckCircle,
   AlertCircle,
   Eye,
-  Shield
+  Shield,
 } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { AdminFile, useAdminFiles } from '@/contexts/AdminFilesContext';
 import AdminFilePreviewDialog from '@/components/admin/AdminFilePreviewDialog';
 
 const SUPPORTED_TYPES = [
+  // Documents
   { ext: 'PDF', mime: 'application/pdf' },
   { ext: 'DOC', mime: 'application/msword' },
   { ext: 'DOCX', mime: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' },
@@ -24,6 +27,18 @@ const SUPPORTED_TYPES = [
   { ext: 'XLSX', mime: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' },
   { ext: 'TXT', mime: 'text/plain' },
   { ext: 'CSV', mime: 'text/csv' },
+  // Medical images
+  { ext: 'JPG', mime: 'image/jpeg' },
+  { ext: 'JPEG', mime: 'image/jpeg' },
+  { ext: 'PNG', mime: 'image/png' },
+  { ext: 'TIF', mime: 'image/tiff' },
+  { ext: 'TIFF', mime: 'image/tiff' },
+  // Medical videos
+  { ext: 'MP4', mime: 'video/mp4' },
+  { ext: 'AVI', mime: 'video/x-msvideo' },
+  { ext: 'MOV', mime: 'video/quicktime' },
+  // DICOM
+  { ext: 'DCM', mime: 'application/dicom' },
 ];
 
 export default function UploadFiles() {
@@ -36,6 +51,8 @@ export default function UploadFiles() {
     if (kind === 'PDF') return <FileText className="h-5 w-5 text-destructive" />;
     if (kind === 'Excel') return <FileSpreadsheet className="h-5 w-5 text-success" />;
     if (kind === 'Text') return <FileText className="h-5 w-5 text-primary" />;
+    if (kind === 'Image') return <ImageIcon className="h-5 w-5 text-primary" />;
+    if (kind === 'Video') return <VideoIcon className="h-5 w-5 text-primary" />;
     return <File className="h-5 w-5 text-primary" />;
   };
 
@@ -97,7 +114,8 @@ export default function UploadFiles() {
         <CardHeader>
           <CardTitle>Drag & Drop Files</CardTitle>
           <CardDescription>
-            Supported formats: PDF, Word (DOC, DOCX), Excel (XLS, XLSX), TXT, CSV
+            Supported formats: documents (PDF, Word, Excel, TXT, CSV), medical images (JPG, PNG, TIFF, DICOM),
+            and videos (MP4, AVI, MOV)
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -127,7 +145,7 @@ export default function UploadFiles() {
               id="file-input"
               type="file"
               multiple
-              accept=".pdf,.doc,.docx,.xls,.xlsx,.txt,.csv"
+              accept=".pdf,.doc,.docx,.xls,.xlsx,.txt,.csv,.jpg,.jpeg,.png,.tif,.tiff,.mp4,.avi,.mov,.dcm"
               className="hidden"
               onChange={(e) => e.target.files && handleFiles(e.target.files)}
             />

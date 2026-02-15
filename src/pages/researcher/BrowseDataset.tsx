@@ -28,7 +28,7 @@ import { AdminFile, useAdminFiles } from '@/contexts/AdminFilesContext';
 import { useResearcherActivity } from '@/contexts/ResearcherActivityContext';
 import { useToast } from '@/hooks/use-toast';
 
-const fileTypes = ['All', 'PDF', 'Word', 'Excel', 'Text', 'Other'];
+const fileTypes = ['All', 'PDF', 'Word', 'Excel', 'Text', 'Image', 'Video', 'DICOM', 'Other'] as const;
 
 const formatFileSize = (bytes: number) => {
   if (bytes < 1024) return `${bytes} B`;
@@ -62,10 +62,14 @@ export default function BrowseDataset() {
 
   const getFileIcon = (type: string) => {
     switch (type) {
-      case 'PDF': return <FileText className="h-6 w-6 text-destructive" />;
-      case 'Excel': return <FileSpreadsheet className="h-6 w-6 text-success" />;
-      case 'Word': return <File className="h-6 w-6 text-primary" />;
-      default: return <FileText className="h-6 w-6 text-muted-foreground" />;
+      case 'PDF':
+        return <FileText className="h-6 w-6 text-destructive" />;
+      case 'Excel':
+        return <FileSpreadsheet className="h-6 w-6 text-success" />;
+      case 'Word':
+        return <File className="h-6 w-6 text-primary" />;
+      default:
+        return <FileText className="h-6 w-6 text-muted-foreground" />;
     }
   };
 

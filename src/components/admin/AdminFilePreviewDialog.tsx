@@ -32,6 +32,8 @@ export default function AdminFilePreviewDialog({ file, open, onOpenChange }: Adm
   const truncated = textPreview.length > 5000;
   const displayText = truncated ? textPreview.slice(0, 5000) + '\n\n... (truncated)' : textPreview;
   const canShowPdf = currentFile.previewUrl && currentFile.kind === 'PDF';
+  const canShowImage = currentFile.previewUrl && currentFile.kind === 'Image';
+  const canShowVideo = currentFile.previewUrl && currentFile.kind === 'Video';
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
@@ -80,9 +82,27 @@ export default function AdminFilePreviewDialog({ file, open, onOpenChange }: Adm
               className="w-full h-[480px] rounded-lg border"
             />
           </div>
+        ) : canShowImage ? (
+          <div className="mt-6">
+            <p className="text-sm font-medium mb-2">Image Preview</p>
+            <img
+              src={currentFile.previewUrl as string}
+              alt={currentFile.name}
+              className="max-h-[480px] w-full object-contain rounded-lg border bg-muted/40"
+            />
+          </div>
+        ) : canShowVideo ? (
+          <div className="mt-6">
+            <p className="text-sm font-medium mb-2">Video Preview</p>
+            <video
+              src={currentFile.previewUrl as string}
+              controls
+              className="w-full max-h-[480px] rounded-lg border bg-black"
+            />
+          </div>
         ) : (
           <div className="mt-6 rounded-lg border border-dashed p-4 text-sm text-muted-foreground">
-            Preview is only available for text and PDF files uploaded in this session.
+            Preview is available for text, PDF, image, and standard video files uploaded in this session.
           </div>
         )}
       </DialogContent>

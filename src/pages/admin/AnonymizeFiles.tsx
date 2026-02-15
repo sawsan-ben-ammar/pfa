@@ -43,7 +43,9 @@ export default function AnonymizeFiles() {
         <h1 className="text-2xl font-bold text-foreground">Anonymize Files</h1>
         <p className="text-muted-foreground">Review pending uploads and approve anonymization</p>
         <p className="text-sm text-muted-foreground mt-2">
-          When you approve anonymization, the file is published to the researcher dataset. Text-based files (TXT, CSV) are available as readable text; PDF, Word, and Excel files are available for download.
+          When you approve anonymization, the file is published to the researcher dataset. Text-based files (TXT, CSV) are
+          available as readable text; PDF, Word, Excel, and medical imaging files (e.g. JPG/PNG radiology images, MRI videos,
+          DICOM) are available for download.
         </p>
       </div>
 
